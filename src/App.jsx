@@ -87,14 +87,22 @@ export default function App() {
     }
   };
 
-  const bgGradient =
-    "linear-gradient(135deg, #1e3c72 0%, #2a5298 40%, #0f2027 100%)";
+ const bgGradient =
+    "linear-gradient(135deg, #43cea2 0%, #185a9d 50%, #74ebd5 100%)";
 
   return (
     <Box
       sx={{
+        "@keyframes bgAnimation": {
+          "0%": { backgroundPosition: "0% 50%" },
+          "50%": { backgroundPosition: "100% 50%" },
+          "100%": { backgroundPosition: "0% 50%" },
+        },
         minHeight: { xs: "100vh", md: "80vh" },
         background: bgGradient,
+        animation: "bgAnimation 20s ease infinite",
+        backgroundSize: "400% 400%",
+
         py: { xs: 4, md: 8 },
         px: 2,
       }}
